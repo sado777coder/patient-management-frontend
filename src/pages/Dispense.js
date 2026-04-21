@@ -12,7 +12,7 @@ function Dispense() {
   const [isSearching, setIsSearching] = useState(false);
 
   const [showCreate, setShowCreate] = useState(false);
-  const [isEdit, setIsEdit] = useState(false); 
+  const [isEdit, setIsEdit] = useState(false);
 
   const [patients, setPatients] = useState([]);
   const [medications, setMedications] = useState([]);
@@ -112,6 +112,7 @@ function Dispense() {
       items: [{ medication: "", quantity: 1 }],
     });
 
+    setMessage(""); // clear old message
     setIsEdit(false);
     setShowCreate(true);
   };
@@ -129,6 +130,7 @@ function Dispense() {
       })),
     });
 
+    setMessage(""); // 🔥 clear old message
     setIsEdit(true);
     setShowCreate(true);
   };
@@ -181,14 +183,17 @@ function Dispense() {
       };
 
       if (isEdit) {
-        //  UPDATE
         await API.put(`/dispenses/${formData._id}`, payload);
         setMessage("✅ Updated successfully");
       } else {
-        //  CREATE
         await API.post("/dispenses", payload);
         setMessage("✅ Dispense created successfully");
       }
+
+      // 🔥 AUTO CLEAR MESSAGE
+      setTimeout(() => {
+        setMessage("");
+      }, 2000);
 
       setFormData({
         patient: "",
@@ -199,6 +204,10 @@ function Dispense() {
       fetchDispense(page);
     } catch (err) {
       setMessage(err.response?.data?.message || "Error");
+
+      setTimeout(() => {
+        setMessage("");
+      }, 2000);
     } finally {
       setLoading(false);
     }
@@ -321,7 +330,12 @@ function Dispense() {
               {loading ? "Saving..." : isEdit ? "Update" : "Save"}
             </button>
 
-            <button onClick={() => setShowCreate(false)}>
+            <button
+              onClick={() => {
+                setShowCreate(false);
+                setMessage(""); //  clear when closing
+              }}
+            >
               Cancel
             </button>
           </div>
