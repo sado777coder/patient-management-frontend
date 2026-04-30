@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+Patient Management System (PMS)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack, production-ready Hospital Patient Management System designed to streamline healthcare operations including patient records, visits, billing, pharmacy, laboratory, and maternity care.
 
-## Available Scripts
+🌐 Live Demo
 
-In the project directory, you can run:
+🔗 Frontend Application:
+https://admirable-pika-bb1bed.netlify.app
 
-### `npm start`
+🚀 Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The Patient Management System (PMS) is a scalable, multi-tenant healthcare platform built to digitize and manage hospital workflows efficiently. It supports role-based access, secure authentication, and modular healthcare services.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+✨ Features
+👥 User & Role Management
+Secure authentication (JWT-based)
+Role-Based Access Control (RBAC)
+Roles: Admin, Doctor, Nurse, Pharmacist, Lab Technician, Revenue Officer, etc.
+Force password change on first login
+Enable/disable users
+🏥 Hospital Management
+Multi-hospital (multi-tenant) support
+Hospital-based data isolation
+Hospital activation/suspension control
+🧑‍⚕️ Patient Management
+Patient registration and profiles
+Medical history tracking
+Visit records
+📅 Appointments & Queue
+Appointment scheduling
+Queue management dashboard
+Real-time patient flow
+🩺 Clinical Modules
+Triage
+Diagnoses
+Prescriptions
+Medical Records
+🧪 Laboratory
+Lab Orders
+Lab Results tracking
+💊 Pharmacy
+Medication management
+Dispensing system
+Stock tracking
+💳 Billing & Payments
+Billing system
+Insurance support
+Payment tracking
+Stripe integration (optional)
+🤰 Maternity Module
+Pregnancy tracking
+Antenatal visits
+Deliveries
+Postnatal care
+Referrals & abortions
+Timeline & summaries
+📊 Reports & Analytics
+CSV export for all modules
+Filter by date, unit, and patient
+Dashboard summaries
+🔐 Security
+JWT Authentication
+Password hashing (bcrypt)
+Protected routes
+Audit logs
+🏗️ Tech Stack
+Frontend
+React.js
+Axios
+React Router
+Backend
+Node.js
+Express.js
+MongoDB (Mongoose)
+Other Tools
+JWT (Authentication)
+bcrypt (Password hashing)
+json2csv (Reports)
+Redis (optional caching)
+📁 Project Structure
+/client        → React frontend
+/server        → Node.js backend
 
-### `npm test`
+/server
+  /controllers
+  /models
+  /routes
+  /middlewares
+  /validators
+  /utils
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+/client
+  /pages
+  /components
+  /api
+⚙️ Installation
+1. Clone the repository
+git clone https://github.com/your-username/patient-management-system.git
+cd patient-management-system
+2. Install dependencies
+Backend
+cd server
+npm install
+Frontend
+cd client
+npm install
+🔑 Environment Variables
 
-### `npm run build`
+Create a .env file in /server:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+PORT=5000
+MONGO_URI=your_mongodb_connection
+JWT_SECRET=your_secret_key
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Create a .env file in /client:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+REACT_APP_API_URL=http://localhost:5000/api
+▶️ Running the App
+Backend
+cd server
+npm run dev
+Frontend
+cd client
+npm start
+🔐 Authentication Flow
+User logs in → receives JWT token
+Token stored in localStorage
+Token attached to all API requests
+Backend validates token via middleware
+Role & permission checks applied
+🧠 Key Concepts
+Multi-Tenancy: Data is scoped per hospital
+RBAC: Permissions control access to features
+Must Change Password: Enforced on first login
+Soft Delete: Users are marked as deleted, not removed
+📦 API Base URL
+/api
+Example Endpoints
+Method	Endpoint	Description
+POST	/auth/login	Login user
+POST	/auth/register	Create user
+POST	/auth/change-password	Change password
+GET	/users	Get all users
+GET	/patients	Get patients
+POST	/visits	Create visit
+🧪 Testing
 
-### `npm run eject`
+You can test APIs using:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Postman
+Thunder Client
+Swagger (if integrated)
+🚀 Deployment
+Backend
+Render / Railway / VPS
+Frontend
+Vercel / Netlify
+Database
+MongoDB Atlas
+📸 Screenshots (Optional)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Add screenshots of your UI here
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+🤝 Contributing
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Contributions are welcome!
 
-## Learn More
+Fork the repo
+Create your feature branch
+Commit changes
+Push and open a PR
+📄 License
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This project is licensed under the MIT License.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+👨‍💻 Author
 
-### Code Splitting
+Amos Ofori Sottie
+Health Information Officer & Full-Stack Developer
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+⭐ Support
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you like this project, give it a ⭐ on GitHub!
